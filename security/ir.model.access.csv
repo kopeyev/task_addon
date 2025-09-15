@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_test_model_group_one,access_test_model_group_one,model_test_model,task_addon.group_test_one,1,1,1,0
+access_test_model_group_two,access_test_model_group_two,model_test_model,task_addon.group_test_two,1,1,1,0
+access_test_model_group_three,access_test_model_group_three,model_test_model,task_addon.group_test_three,1,1,1,1

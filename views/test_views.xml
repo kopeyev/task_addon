@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="testmodel_tree_view" model="ir.ui.view">
+        <field name="name">test.model.tree</field>
+        <field name="model">test.model</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Test model record list">
+                <field name="name"/>
+                <field name="production_date"/>
+                <!-- код для background-color взят из OCA/web_tree_dynamic_colored_field -->
+                <field name="color" options="{'bg_color': 'red: color == \'red\';
+                                                    green: color == \'green\';
+                                                    blue: color == \'blue\';
+                                                    black: color == \'black\';
+                                                    white: color == \'white\';'}"/>
+                <field name="weight"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="test_model_form_view" model="ir.ui.view">
+        <field name="name">test.model.form</field>
+        <field name="model">test.model</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Test Model Record">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+		                <field name="production_date"/>
+		                <field name="color" />
+		                <field name="weight"/>
+                        <field name="hide_test_button" invisible="1"/>
+                    </group>
+                    <button name="action_test_custom_button"
+                            string="Test Action"
+                            type="object"
+                            class="btn-primary"
+                            modifiers="{'invisible': [('hide_test_button', '=', True)]}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_test_model" model="ir.actions.act_window">
+        <field name="name">Test Model action</field>
+        <field name="res_model">test.model</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_test_model_my"
+              name="Test records"
+              sequence="10" 
+              action="action_test_model"/>
+</odoo>
